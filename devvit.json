@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "lagazzettadikyiv",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create a new post",
+        "description": "lagazzettadikyiv",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Post NOW: short macro report",
+        "description": "Guaranteed short report post (main stories, controversy, capital path)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-now-short-report"
+      },
+      {
+        "label": "Post Status: latest macro report",
+        "description": "Open latest Macro Radar post and show status",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-status"
+      },
+      {
+        "label": "Post heartbeat",
+        "description": "Fallback liveness post with timestamp",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-heartbeat"
+      },
+      {
+        "label": "Run Reddit ops intelligence + post report",
+        "description": "Collect, process, interpret subreddit data and publish report",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/ops-run-and-post"
+      }
+    ]
+  },
+  "forms": {
+    "exampleForm": "/internal/form/example-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "autopost_short_report_8h": {
+        "endpoint": "/internal/menu/post-now-short-report",
+        "cron": "0 */8 * * *"
+      },
+      "autopost_status_ping_8h": {
+        "endpoint": "/internal/menu/post-status",
+        "cron": "5 */8 * * *"
+      }
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "lagazzettadikyiv_dev"
+  }
+}
